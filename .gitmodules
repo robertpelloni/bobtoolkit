@@ -1,0 +1,15 @@
+[submodule "libs/fmt"]
+	path = libs/fmt
+	url = https://github.com/fmtlib/fmt.git
+[submodule "libs/spdlog"]
+	path = libs/spdlog
+	url = https://github.com/gabime/spdlog.git
+[submodule "libs/abseil"]
+	path = libs/abseil
+	url = https://github.com/abseil/abseil-cpp.git
+[submodule "libs/folly"]
+	path = libs/folly
+	url = https://github.com/facebook/folly.git
+[submodule "libs/boost"]
+	path = libs/boost
+	url = https://github.com/boostorg/boost.git
