@@ -41,3 +41,25 @@ family, under the same pattern as blib and btk.
 6. **Stabilization gate.** Combining work in this repo follows the gate
    Robert set Dec 18: library/tooling (btk/blib) and language (blang)
    stabilize first.
+
+---
+
+## Build instructions — added Dec 18, 2026 (documentation only; no build run)
+## Toolchain
+CMake + Ninja, C++17. Folly is the heavy pin: it pulls gflags, glog, double-conversion, and Boost — provision those host packages first.
+
+## Build order (against the pinned references)
+1. `libs/fmt` (everything else formats through it). 2. `libs/spdlog` (configures against the built fmt). 3. `libs/abseil-cpp`. 4. `libs/boost` headers staged for consumers. 5. `libs/folly` last, against all of the above.
+
+## Entry points
+Per library: `cmake -S . -B build -G Ninja && ninja -C build`. Folly: its own CMake with `-DBUILD_TESTS=ON` for the verification pass.
+
+## Verification a builder runs first
+1. Pin audit against .gitmodules and registry §8. 2. Each library's ctest suite green standalone. 3. A smoke binary linking fmt + spdlog + abseil together — symbol/ODR conflicts surface here, before any combining.
+
+**Standing constraints on any future build:** the pinned references are
+read-only inputs — never edit inside a submodule; all combined code lands in
+this repo's own tree. Licences are load-bearing: record provenance per
+component before absorbing anything. Any failure stops and is reported;
+nothing is claimed built on the strength of a command merely having run —
+verification output is the evidence.
